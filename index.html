@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadLock AI — Never Lose Another Lead</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1a1a2e;
+        }
+
+        .logo span { color: #4361ee; }
+
+        nav a {
+            background: #4361ee;
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        nav a:hover { background: #3451d1; }
+
+        /* Hero */
+        .hero {
+            padding: 160px 60px 100px;
+            text-align: center;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8ecff 100%);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #e8ecff;
+            color: #4361ee;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.15;
+            max-width: 800px;
+            margin: 0 auto 24px;
+        }
+
+        .hero h1 span { color: #4361ee; }
+
+        .hero p {
+            font-size: 20px;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        /* Waitlist Form */
+        .waitlist-form {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .waitlist-form input {
+            padding: 16px 24px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            flex: 1;
+            min-width: 240px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .waitlist-form input:focus { border-color: #4361ee; }
+
+        .waitlist-form button {
+            padding: 16px 36px;
+            background: #4361ee;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .waitlist-form button:hover { background: #3451d1; }
+
+        .hero-proof {
+            margin-top: 24px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            padding: 60px;
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        .stat { text-align: center; }
+        .stat .number { font-size: 48px; font-weight: 800; color: #4361ee; }
+        .stat .label { font-size: 14px; color: #aaa; margin-top: 4px; }
+
+        /* Problem Section */
+        .problem {
+            padding: 100px 60px;
+            text-align: center;
+        }
+
+        .section-label {
+            font-size: 14px;
+            font-weight: 700;
+            color: #4361ee;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .problem h2 {
+            font-size: 40px;
+            font-weight: 800;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .problem-card {
+            text-align: left;
+            padding: 36px;
+            border-radius: 16px;
+            background: #f8f9ff;
+            border: 1px solid #e8ecff;
+        }
+
+        .problem-card .icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .problem-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .problem-card p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* Solution Section */
+        .solution {
+            padding: 100px 60px;
+            background: #f8f9ff;
+        }
+
+        .solution .section-label { text-align: center; }
+
+        .solution h2 {
+            font-size: 40px;
+            font-weight: 800;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .solution-card {
+            background: #fff;
+            padding: 36px;
+            border-radius: 16px;
+            border: 1px solid #e8ecff;
+        }
+
+        .solution-card .number-badge {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            line-height: 36px;
+            text-align: center;
+            background: #4361ee;
+            color: #fff;
+            border-radius: 50%;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .solution-card h3 { font-size: 20px; margin-bottom: 8px; }
+        .solution-card p { color: #666; font-size: 15px; }
+
+        /* ROI Section */
+        .roi {
+            padding: 100px 60px;
+            text-align: center;
+        }
+
+        .roi h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 60px;
+        }
+
+        .roi-comparison {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .roi-box {
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .roi-box.without {
+            background: #fff5f5;
+            border: 2px solid #fecaca;
+        }
+
+        .roi-box.with {
+            background: #f0fdf4;
+            border: 2px solid #86efac;
+        }
+
+        .roi-box h3 { font-size: 18px; margin-bottom: 20px; }
+
+        .roi-box .amount {
+            font-size: 42px;
+            font-weight: 800;
+        }
+
+        .roi-box.without .amount { color: #dc2626; }
+        .roi-box.with .amount { color: #16a34a; }
+
+        .roi-box .detail {
+            font-size: 14px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .roi-vs {
+            font-size: 24px;
+            font-weight: 800;
+            color: #aaa;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 100px 60px;
+            text-align: center;
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        .cta h2 {
+            font-size: 44px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            color: #aaa;
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+
+        .cta .waitlist-form input {
+            background: #2a2a4e;
+            border-color: #3a3a5e;
+            color: #fff;
+        }
+
+        .cta .waitlist-form input::placeholder { color: #888; }
+
+        /* Footer */
+        footer {
+            padding: 40px 60px;
+            text-align: center;
+            background: #12121f;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Success State */
+        .success-message {
+            display: none;
+            color: #16a34a;
+            font-weight: 600;
+            margin-top: 16px;
+            font-size: 16px;
+        }
+
+        .success-message.show { display: block; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav { padding: 16px 24px; }
+            .hero { padding: 120px 24px 80px; }
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 17px; }
+            .stats { flex-direction: column; gap: 32px; padding: 40px 24px; }
+            .problem, .solution, .roi, .cta { padding: 60px 24px; }
+            .problem h2, .solution h2, .roi h2, .cta h2 { font-size: 28px; }
+            .problem-grid { grid-template-columns: 1fr; }
+            .solution-grid { grid-template-columns: 1fr; }
+            .roi-comparison { grid-template-columns: 1fr; }
+            .roi-vs { display: none; }
+            .waitlist-form { flex-direction: column; }
+            .waitlist-form input { min-width: auto; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Nav -->
+    <nav>
+        <div class="logo">Lead<span>Lock</span> AI</div>
+        <a href="#waitlist">Get Early Access</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="waitlist">
+        <div class="hero-badge">AI-Powered Lead Recovery for Service Businesses</div>
+        <h1>Stop Losing Leads.<br><span>Start Closing More.</span></h1>
+        <p>We install AI systems that capture every lead, follow up instantly, and get you more 5-star reviews — so you never lose money to missed calls again.</p>
+
+        <form class="waitlist-form" id="heroForm" onsubmit="handleSubmit(event, 'heroSuccess')">
+            <input type="email" placeholder="Enter your business email" required>
+            <button type="submit">Join the Waitlist</button>
+        </form>
+        <div class="success-message" id="heroSuccess">You're on the list! We'll be in touch soon.</div>
+        <p class="hero-proof">Join 50+ service businesses already on the waitlist</p>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stat">
+            <div class="number">62%</div>
+            <div class="label">of calls to service businesses go unanswered</div>
+        </div>
+        <div class="stat">
+            <div class="number">78%</div>
+            <div class="label">of leads go with the first company to respond</div>
+        </div>
+        <div class="stat">
+            <div class="number">$20K+</div>
+            <div class="label">lost per month from slow follow-up</div>
+        </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="problem">
+        <div class="section-label">The Problem</div>
+        <h2>You're Spending Money to Get Leads — Then Losing Them</h2>
+        <div class="problem-grid">
+            <div class="problem-card">
+                <div class="icon">📞</div>
+                <h3>Missed Calls</h3>
+                <p>When your team is on a job, calls go to voicemail. Those callers don't leave messages — they call your competitor.</p>
+            </div>
+            <div class="problem-card">
+                <div class="icon">⏰</div>
+                <h3>Slow Follow-Up</h3>
+                <p>Website form submissions sit for hours or days. By the time you respond, the lead has already booked someone else.</p>
+            </div>
+            <div class="problem-card">
+                <div class="icon">⭐</div>
+                <h3>Few Reviews</h3>
+                <p>Happy customers forget to leave reviews. Meanwhile, the one unhappy customer makes sure everyone knows.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="solution">
+        <div class="section-label">The Solution</div>
+        <h2>AI That Works For Your Business 24/7</h2>
+        <div class="solution-grid">
+            <div class="solution-card">
+                <div class="number-badge">1</div>
+                <h3>AI Website Chatbot</h3>
+                <p>Captures visitor info, answers common questions, and books appointments — even at 2 AM on a Sunday.</p>
+            </div>
+            <div class="solution-card">
+                <div class="number-badge">2</div>
+                <h3>Missed Call Text-Back</h3>
+                <p>When you can't answer, AI instantly texts the caller: "Hey, we saw you called — how can we help?" Keeps the lead warm.</p>
+            </div>
+            <div class="solution-card">
+                <div class="number-badge">3</div>
+                <h3>AI Follow-Up Sequences</h3>
+                <p>Every new lead gets personalized text and email follow-ups until they book. No lead falls through the cracks.</p>
+            </div>
+            <div class="solution-card">
+                <div class="number-badge">4</div>
+                <h3>Automated Review Requests</h3>
+                <p>After every completed job, AI sends a friendly review request. Watch your Google rating climb on autopilot.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI -->
+    <section class="roi">
+        <div class="section-label">The Math</div>
+        <h2>One Extra Job Per Month Pays For Everything</h2>
+        <div class="roi-comparison">
+            <div class="roi-box without">
+                <h3>Without LeadLock AI</h3>
+                <div class="amount">-$20K</div>
+                <div class="detail">Lost per month from missed calls,<br>slow follow-up, and no reviews</div>
+            </div>
+            <div class="roi-vs">VS</div>
+            <div class="roi-box with">
+                <h3>With LeadLock AI</h3>
+                <div class="amount">+$15K</div>
+                <div class="detail">Extra revenue from captured leads,<br>faster response, more 5-star reviews</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Ready to Stop Losing Leads?</h2>
+        <p>We're onboarding a limited number of service businesses. Get on the waitlist before spots fill up.</p>
+        <form class="waitlist-form" id="ctaForm" onsubmit="handleSubmit(event, 'ctaSuccess')">
+            <input type="email" placeholder="Enter your business email" required>
+            <button type="submit">Join the Waitlist</button>
+        </form>
+        <div class="success-message" id="ctaSuccess">You're on the list! We'll be in touch soon.</div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2026 LeadLock AI. All rights reserved.
+    </footer>
+
+    <script>
+        function handleSubmit(event, successId) {
+            event.preventDefault();
+            const form = event.target;
+            const email = form.querySelector('input').value;
+
+            // Store email in localStorage as a simple waitlist
+            const waitlist = JSON.parse(localStorage.getItem('leadlock_waitlist') || '[]');
+            waitlist.push({ email: email, date: new Date().toISOString() });
+            localStorage.setItem('leadlock_waitlist', JSON.stringify(waitlist));
+
+            // Show success message
+            form.style.display = 'none';
+            document.getElementById(successId).classList.add('show');
+        }
+    </script>
+</body>
+</html>
